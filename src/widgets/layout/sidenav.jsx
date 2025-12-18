@@ -27,7 +27,14 @@ export function Sidenav({ brandImg, brandName, routes }) {
       <div
         className={`relative`}
       >
-        <Link to="/" className="py-6 px-8 text-center">
+        <Link to="/" className="py-6 px-8 text-center flex flex-col items-center gap-2">
+          {brandImg && (
+            <img
+              src={brandImg}
+              alt={brandName}
+              className="h-10 w-auto"
+            />
+          )}
           <Typography
             variant="h6"
             color={sidenavType === "dark" ? "white" : "blue-gray"}
@@ -96,7 +103,7 @@ export function Sidenav({ brandImg, brandName, routes }) {
 }
 
 Sidenav.defaultProps = {
-  brandImg: "/img/logo-ct.png",
+  brandImg: "/img/logo.png",
   brandName: "Material Tailwind React",
 };
 

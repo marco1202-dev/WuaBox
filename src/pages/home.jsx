@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Typography,
   Button,
   Card,
   CardBody,
+  Input,
 } from "@material-tailwind/react";
 import {
   ChartBarIcon,
@@ -12,10 +13,65 @@ import {
   ShieldCheckIcon,
   RocketLaunchIcon,
   CheckCircleIcon,
+  MagnifyingGlassIcon,
 } from "@heroicons/react/24/solid";
 import { Navbar, Footer } from "@/widgets/layout";
 
 export function Home() {
+  const [sendSearch, setSendSearch] = useState("");
+  const [fromSearch, setFromSearch] = useState("");
+  const [selectedSend, setSelectedSend] = useState(null);
+  const [selectedFrom, setSelectedFrom] = useState(null);
+
+  const getFlagUrl = (code) => {
+    return `https://flagcdn.com/w20/${code.toLowerCase()}.png`;
+  };
+
+  const countries = [
+    { code: "US", name: "United States" },
+    { code: "GB", name: "United Kingdom" },
+    { code: "CA", name: "Canada" },
+    { code: "AU", name: "Australia" },
+    { code: "DE", name: "Germany" },
+    { code: "FR", name: "France" },
+    { code: "IT", name: "Italy" },
+    { code: "ES", name: "Spain" },
+    { code: "NL", name: "Netherlands" },
+    { code: "BE", name: "Belgium" },
+    { code: "CH", name: "Switzerland" },
+    { code: "AT", name: "Austria" },
+    { code: "SE", name: "Sweden" },
+    { code: "NO", name: "Norway" },
+    { code: "DK", name: "Denmark" },
+    { code: "FI", name: "Finland" },
+    { code: "PL", name: "Poland" },
+    { code: "CZ", name: "Czech Republic" },
+    { code: "IE", name: "Ireland" },
+    { code: "PT", name: "Portugal" },
+    { code: "GR", name: "Greece" },
+    { code: "JP", name: "Japan" },
+    { code: "CN", name: "China" },
+    { code: "SG", name: "Singapore" },
+    { code: "MY", name: "Malaysia" },
+    { code: "TH", name: "Thailand" },
+    { code: "IN", name: "India" },
+    { code: "AE", name: "United Arab Emirates" },
+    { code: "SA", name: "Saudi Arabia" },
+    { code: "BR", name: "Brazil" },
+    { code: "MX", name: "Mexico" },
+    { code: "AR", name: "Argentina" },
+    { code: "ZA", name: "South Africa" },
+    { code: "NZ", name: "New Zealand" },
+  ];
+
+  const filteredSendCountries = countries.filter((country) =>
+    country.name.toLowerCase().includes(sendSearch.toLowerCase())
+  );
+
+  const filteredFromCountries = countries.filter((country) =>
+    country.name.toLowerCase().includes(fromSearch.toLowerCase())
+  );
+
   const features = [
     {
       icon: ChartBarIcon,
@@ -109,7 +165,7 @@ export function Home() {
                 variant="lead"
                 className="text-lg md:text-xl text-blue-gray-600 mb-8"
               >
-                Streamline your workflow with our powerful dashboard. Get insights, manage projects, and collaborate with your team—all in one place.
+                WUABOX is a fast, reliable delivery app that connects customers with local merchants and a network of couriers to get packages, groceries, and meals from point A to point B in minutes. Designed for simplicity and speed, WUABOX offers real-time tracking, transparent pricing, and flexible delivery options to fit your schedule.
               </Typography>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/auth/sign-up">
@@ -123,40 +179,117 @@ export function Home() {
                   </Button>
                 </Link>
               </div>
-              <div className="mt-8 flex items-center gap-6 text-sm text-blue-gray-600">
-                <div className="flex items-center gap-2">
-                  <CheckCircleIcon className="h-5 w-5 text-green-500" />
-                  <span>No credit card required</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircleIcon className="h-5 w-5 text-green-500" />
-                  <span>14-day free trial</span>
-                </div>
-              </div>
             </div>
             <div className="w-full lg:w-1/2 mt-8 lg:mt-0">
-              <div className="relative">
-                <img
-                  src="/img/background-image.png"
-                  alt="Dashboard Preview"
-                  className="rounded-2xl shadow-2xl w-full"
-                />
-                <div className="absolute -bottom-6 -left-6 bg-white rounded-xl shadow-lg p-4 hidden lg:block">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center">
-                      <ChartBarIcon className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <Typography variant="small" className="font-semibold text-blue-gray-900">
-                        Real-time Analytics
+              <label className="block">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Send Section */}
+                  <Card className="border border-blue-gray-200 shadow-lg">
+                    <CardBody className="p-6">
+                      <Typography variant="h6" className="mb-4 text-blue-gray-900 font-semibold">
+                        Send
                       </Typography>
-                      <Typography variant="small" className="text-blue-gray-600">
-                        Live updates
+                      <div className="mb-4">
+                        <Input
+                          type="text"
+                          placeholder="Search country..."
+                          value={sendSearch}
+                          onChange={(e) => setSendSearch(e.target.value)}
+                          icon={<MagnifyingGlassIcon className="h-5 w-5" />}
+                          className="!border-blue-gray-200 focus:!border-blue-500"
+                          labelProps={{
+                            className: "before:content-none after:content-none",
+                          }}
+                        />
+                      </div>
+                      <div className="max-h-64 overflow-y-auto space-y-2">
+                        {filteredSendCountries.length > 0 ? (
+                          filteredSendCountries.map((country) => (
+                            <button
+                              key={country.code}
+                              onClick={() => setSelectedSend(country)}
+                              className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all hover:bg-blue-gray-50 ${
+                                selectedSend?.code === country.code
+                                  ? "bg-blue-50 border-2 border-blue-500"
+                                  : "border border-transparent hover:border-blue-gray-200"
+                              }`}
+                            >
+                              <img
+                                src={getFlagUrl(country.code)}
+                                alt={`${country.name} flag`}
+                                className="w-6 h-4 object-cover rounded-sm border border-blue-gray-200"
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                }}
+                              />
+                              <Typography variant="small" className="text-blue-gray-700 font-medium">
+                                {country.name}
+                              </Typography>
+                            </button>
+                          ))
+                        ) : (
+                          <Typography variant="small" className="text-blue-gray-500 text-center py-4">
+                            No countries found
+                          </Typography>
+                        )}
+                      </div>
+                    </CardBody>
+                  </Card>
+
+                  {/* From Section */}
+                  <Card className="border border-blue-gray-200 shadow-lg">
+                    <CardBody className="p-6">
+                      <Typography variant="h6" className="mb-4 text-blue-gray-900 font-semibold">
+                        From
                       </Typography>
-                    </div>
-                  </div>
+                      <div className="mb-4">
+                        <Input
+                          type="text"
+                          placeholder="Search country..."
+                          value={fromSearch}
+                          onChange={(e) => setFromSearch(e.target.value)}
+                          icon={<MagnifyingGlassIcon className="h-5 w-5" />}
+                          className="!border-blue-gray-200 focus:!border-blue-500"
+                          labelProps={{
+                            className: "before:content-none after:content-none",
+                          }}
+                        />
+                      </div>
+                      <div className="max-h-64 overflow-y-auto space-y-2">
+                        {filteredFromCountries.length > 0 ? (
+                          filteredFromCountries.map((country) => (
+                            <button
+                              key={country.code}
+                              onClick={() => setSelectedFrom(country)}
+                              className={`w-full flex items-center gap-3 p-3 rounded-lg transition-all hover:bg-blue-gray-50 ${
+                                selectedFrom?.code === country.code
+                                  ? "bg-blue-50 border-2 border-blue-500"
+                                  : "border border-transparent hover:border-blue-gray-200"
+                              }`}
+                            >
+                              <img
+                                src={getFlagUrl(country.code)}
+                                alt={`${country.name} flag`}
+                                className="w-6 h-4 object-cover rounded-sm border border-blue-gray-200"
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                }}
+                              />
+                              <Typography variant="small" className="text-blue-gray-700 font-medium">
+                                {country.name}
+                              </Typography>
+                            </button>
+                          ))
+                        ) : (
+                          <Typography variant="small" className="text-blue-gray-500 text-center py-4">
+                            No countries found
+                          </Typography>
+                        )}
+                      </div>
+                    </CardBody>
+                  </Card>
                 </div>
-              </div>
+              </label>
             </div>
           </div>
         </div>
@@ -201,17 +334,17 @@ export function Home() {
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="w-full lg:w-1/2">
               <img
-                src="/img/home-decor-1.jpeg"
+                src="/img/convenience.jpg"
                 alt="Team Collaboration"
                 className="rounded-2xl shadow-xl w-full"
               />
             </div>
             <div className="w-full lg:w-1/2">
               <Typography variant="h2" className="text-3xl md:text-4xl font-bold text-blue-gray-900 mb-6">
-                Built for Modern Teams
+              Built for convenience 
               </Typography>
               <Typography variant="lead" className="text-lg text-blue-gray-600 mb-8">
-                Our platform is designed with your team in mind. Collaborate seamlessly, share insights, and achieve your goals faster.
+                Our platform is designed with simplicity and speed in mind, WUABOX offers real-time tracking, transparent pricing, and flexible shipping options to fit your schedule.
               </Typography>
               <div className="space-y-4">
                 {benefits.map((benefit, index) => (
@@ -259,12 +392,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* Footer
       <Footer
         brandName="WUABOX"
         brandLink="#"
         routes={footerRoutes}
-      />
+      /> */}
     </div>
   );
 }

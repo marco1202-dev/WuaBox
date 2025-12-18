@@ -43,15 +43,20 @@ export function Navbar({ brandName, routes, action }) {
   );
 
   return (
-    <MTNavbar className="p-3">
+    <MTNavbar className="p-3 overflow-hidden">
       <div className="container mx-auto flex items-center justify-between text-blue-gray-900">
-        <Link to="/">
-          <Typography
+      <Link to="/" className="flex items-center gap-2">
+          <img
+            src="/img/Wuabox1.png"
+            alt={brandName}
+            className="h-14 w-auto -my-2 ml-7"
+          />
+          {/* <Typography
             variant="small"
             className="mr-4 ml-2 cursor-pointer py-1.5 font-bold"
           >
             {brandName}
-          </Typography>
+          </Typography> */}
         </Link>
         <div className="hidden lg:block">{navList}</div>
         {React.cloneElement(action, {
@@ -83,7 +88,7 @@ export function Navbar({ brandName, routes, action }) {
 }
 
 Navbar.defaultProps = {
-  brandName: "Material Tailwind React",
+  brandName: "WUABOX",
   action: (
     <a
       href="https://www.creative-tim.com/product/material-tailwind-dashboard-react"
